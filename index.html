@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafafa"><title>ShadowLing — تدريب مع فيديوهات يوتيوب</title>
+<meta name="description" content="تدريب Shadowing بالفيديو والنص الموقّت، مع التكرار والتحكم في السرعة.">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+<header class="header"><div class="shell header-inner">
+<a class="logo" href="#" aria-label="ShadowLing"><span class="logo-mark"><i></i><i></i><i></i><i></i><i></i></span><span>Shadow<b>Ling</b></span></a>
+<div class="header-right"><button class="link-btn" id="practiceTab">التدريب</button><button class="link-btn" id="helpBtn">طريقة الاستخدام</button></div>
+</div></header>
+<main class="shell">
+<section class="intro"><div><h1>تدرّب مع أي فيديو</h1><p>أضف رابط يوتيوب أو اختر ملف فيديو من جهازك، وتدرّب باستخدام التكرار والنص الموقّت.</p></div><div class="session-stat"><strong id="playedStat">0</strong><span>مرات استماع مكتملة</span></div></section>
+<section class="link-card" aria-labelledby="linkTitle">
+<div class="section-head"><h2 id="linkTitle">رابط الفيديو</h2><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="text-btn">ابحث في يوتيوب</a></div>
+<form id="videoForm" class="url-form"><label class="url-field"><span class="search-icon" aria-hidden="true">⌕</span><input id="videoUrl" type="text" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." aria-label="رابط فيديو يوتيوب" autocomplete="off"></label><button id="chooseFile" class="secondary file-open" type="button" aria-label="اختر فيديو من جهازك" title="فيديو من جهازك">ملف</button><input id="videoFile" type="file" accept="video/*,.mp4,.webm,.mov,.m4v,.ogv,.avi,.mkv,.3gp,.mpeg,.mpg,.wmv" hidden><button class="primary" type="submit">تحميل الفيديو</button></form>
+<p id="videoStatus" class="status" role="status">الصق رابط يوتيوب أو اختر ملف فيديو للبدء.</p>
+</section>
+<div id="workspace" class="workspace">
+<section class="video-col">
+<div class="video-card">
+<div id="ytFrame" class="iframe-frame"><div class="empty-video"><div class="empty-play" aria-hidden="true">▶</div><strong>الفيديو يظهر هنا</strong><span>أدخل رابط فيديو يوتيوب أو اختر ملفًا</span></div></div>
+<div class="video-info"><div class="title-box"><h2 id="playerTitle">مشغل الفيديو</h2><a id="sourceLink" target="_blank" rel="noopener noreferrer" hidden>فتح الفيديو الأصلي</a></div><button id="showTranscriptBtn" class="secondary transcript-button" aria-controls="transcriptPanel" aria-expanded="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 13h10M7 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>إخفاء النص</span></button></div>
+<div class="transport">
+<div class="play-controls" dir="ltr"><button id="prevBtn" class="icon-btn" aria-label="رجوع 10 ثوانٍ" title="رجوع 10 ثوانٍ">−10</button><button id="playBtn" class="play" aria-label="تشغيل" title="تشغيل">▶</button><button id="nextBtn" class="icon-btn" aria-label="تقديم 10 ثوانٍ" title="تقديم 10 ثوانٍ">+10</button></div>
+<div class="progress-area"><div class="progress"><div id="progressFill"></div></div><div class="progress-label"><span id="timeLabel" dir="ltr">00:00 / 00:00</span><span id="progressText">في انتظار الفيديو</span></div></div>
+</div>
+</div>
+<section class="control-card">
+<div class="section-head"><h2>التحكم في التدريب</h2><span id="loopStatus" class="loop-status" role="status"></span></div>
+<div class="settings">
+<div class="setting"><label for="repeatCount">عدد مرات التكرار</label><div class="stepper"><button id="minusCount" aria-label="تقليل العدد">−</button><input id="repeatCount" aria-label="عدد مرات التكرار" type="number" min="1" max="50" value="4"><button id="plusCount" aria-label="زيادة العدد">+</button></div></div>
+<div class="setting"><label for="speed">سرعة التشغيل</label><div class="speed"><select id="speed"><option>0.25</option><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select><span>×</span></div></div>
+<button id="repeatBtn" class="primary repeat">↻ كرّر المقطع</button><button id="cancelBtn" class="secondary">إلغاء التكرار</button>
+</div>
+<div class="marks">
+<div class="mark-editor"><strong>تحديد مقطع يدويًا</strong><div class="mark-time" dir="ltr"><input id="markStartTime" type="text" inputmode="text" dir="ltr" placeholder="البداية" aria-label="وقت البداية" title="دقائق:ثوانٍ، أو عدد الثواني" autocomplete="off" spellcheck="false"><span aria-hidden="true">—</span><input id="markEndTime" type="text" inputmode="text" dir="ltr" placeholder="النهاية" aria-label="وقت النهاية" title="دقائق:ثوانٍ، أو عدد الثواني" autocomplete="off" spellcheck="false"></div></div>
+<div class="mark-buttons"><button id="markStart" class="secondary" type="button">تحديد البداية</button><button id="markEnd" class="secondary" type="button">تحديد النهاية</button></div>
+</div>
+<div class="record-bar"><div><b>جرّب نطقك</b><small>اسمع تسجيلك وقارنه بالجملة</small></div><button id="recordBtn" class="record-btn"><span></span> سجّل صوتي</button><audio id="recording" controls hidden></audio></div>
+</section>
+</section>
+<aside id="transcriptPanel" class="transcript-panel" aria-label="النص الموقّت">
+<div class="panel-header">
+<div><h2>النص الموقّت</h2><p id="transcriptMeta">تابع الكلام مع الفيديو</p></div>
+<button id="closeTranscript" class="icon-btn close" aria-label="إخفاء النص">✕</button>
+</div>
+<div id="autoBox" class="auto-box">
+<div class="auto-head"><span class="auto-icon" aria-hidden="true">↻</span><div><strong>الجلب التلقائي للنص</strong><div id="autoStatus" class="auto-status" role="status">جاري فحص إضافة Chrome…</div></div></div>
+<label class="source-language" for="sourceLanguage">لغة الفيديو الأصلية
+<select id="sourceLanguage"><option value="auto">تلقائي — اكتشاف اللغة</option><option value="es">الإسبانية · Español</option><option value="de">الألمانية · Deutsch</option><option value="fr">الفرنسية · Français</option><option value="en">الإنجليزية · English</option></select></label>
+<div class="auto-actions"><a id="installExtension" class="secondary" href="ShadowLing-Transcript-Extension.zip" download>تحميل إضافة Chrome</a><button id="retryAuto" class="secondary" type="button" hidden>إعادة جلب النص</button><button id="extensionHelp" class="text-btn" type="button">طريقة التثبيت</button></div>
+</div>
+<div id="asrBox" class="asr-box" hidden>
+<div class="asr-heading">تحويل الصوت إلى نص <span>مجاني</span></div>
+<p id="asrStatus" role="status">إذا لم يتوفر النص، يمكن استخراج الكلام بنفس لغة الفيديو بالذكاء الاصطناعي على جهازك.</p>
+<p id="asrHint">اختر تبويب ShadowLing الحالي وفعّل مشاركة صوت التبويب. لا يتم رفع الصوت لأي خادم. قد يستغرق تنزيل النموذج أول مرة بعض الوقت.</p>
+<progress id="asrProgress" value="0" max="100" hidden></progress>
+<div class="asr-actions"><button id="asrStart" type="button" class="primary">استخراج النص من الصوت</button><button id="asrStop" type="button" class="secondary" hidden>إيقاف واستخراج المسجل</button></div>
+</div>
+<div class="panel-tools">
+<label class="find-field"><span aria-hidden="true">⌕</span><input id="transcriptSearch" placeholder="البحث في النص" aria-label="البحث في النص" disabled></label>
+<label class="follow"><input id="followToggle" type="checkbox" checked> متابعة تلقائية</label>
+</div>
+<div id="transcript" class="transcript-list" tabindex="0">
+<div class="empty-transcript"><div class="doc-icon" aria-hidden="true"><i></i><i></i><i></i></div><h3>النص يظهر هنا</h3><p>يظهر نص يوتيوب تلقائيًا بعد تثبيت الإضافة، أو يمكنك استيراد النص واستخراجه من الصوت.</p></div>
+</div>
+<div id="importBox" class="import-box">
+<div class="import-head"><h3>إضافة يدوية (اختياري)</h3><button id="toggleImport" class="text-btn" type="button">إضافة أو تغيير</button></div>
+<div id="importContent" hidden>
+<p>الصق النص الموقّت، أو استورد ملف ترجمة SRT / VTT للفيديو من جهازك أو من يوتيوب.</p>
+<a id="openYouTube" class="secondary open-youtube" target="_blank" rel="noopener noreferrer" hidden>فتح الفيديو على يوتيوب</a>
+<textarea id="pasteText" rows="4" dir="auto" placeholder="0:00&#10;ضع النص الموقّت هنا..." aria-label="الصق نص الفيديو"></textarea>
+<div class="import-actions"><button id="pasteImport" class="primary">عرض النص</button><label class="secondary file-label">استيراد ملف SRT / VTT<input id="subtitleFile" type="file" accept=".srt,.vtt,.txt" hidden></label></div>
+<p id="importStatus" class="import-status" role="status">الاستيراد من النص المنسوخ أو ملف الترجمة.</p>
+</div>
+</div>
+</aside></div>
+</main>
+<dialog id="help"><div class="dialog-head"><h2>طريقة الاستخدام</h2><button class="icon-btn" id="closeHelp" aria-label="إغلاق">✕</button></div>
+<h3>ثبّت الإضافة مرة واحدة (Chrome للكمبيوتر)</h3>
+<ol><li><a href="ShadowLing-Transcript-Extension.zip" download>حمّل إضافة ShadowLing</a> وفك ضغط الملف.</li><li>افتح تبويبًا جديدًا في Chrome واكتب <b dir="ltr">chrome://extensions</b> في شريط العنوان.</li><li>فعّل <b>Developer mode</b>، ثم اضغط <b>Load unpacked</b> واختر مجلد الإضافة الذي يحتوي على manifest.json.</li><li>ارجع إلى ShadowLing وحدّث الصفحة، ثم أضف رابط الفيديو. يظهر النص تلقائيًا إذا كان يوتيوب يوفّره.</li></ol>
+<p>الإضافة تفتح صفحة الفيديو مؤقتًا في تبويب صامت لقراءة النص المتاح فقط، ثم تغلق التبويب. لا تحتاج إلى اشتراك أو API ولا تجمع بيانات الحساب. إذا لم يكن النص متاحًا يمكنك استخدام التحديد اليدوي أو استيراد ملف ترجمة.</p>
+<p>لتشغيل فيديو من اللابتوب أو الموبايل اضغط «ملف» واختر فيديو يدعمه متصفحك (مثل MP4 أو WebM). لا يُرفع الفيديو إلى أي خادم ولا يحتاج إلى إضافة Chrome. يمكنك تحديد المقطع، والتكرار، وتغيير السرعة، واستيراد ملف ترجمة. استخراج الصوت إلى نص متاح في Chrome أو Edge على الكمبيوتر عند مشاركة صوت التبويب.</p>
+<p>اضغط على الجملة للانتقال إليها، واختر عدد التكرارات وسرعة التشغيل. النص المحفوظ يُسترجع تلقائيًا على الجهاز نفسه.</p>
+<button class="primary" id="finishHelp">تمام</button></dialog>
+<footer>ShadowLing · تمرّن على النطق بطريقتك
+<div class="site-credit"><strong>تمت برمجة هذا الموقع بواسطة علاء محمد مندور</strong><p>إذا واجهت أي مشكلة أو خطأ في الموقع، يُرجى التواصل على الرقم: <a href="tel:+201032273452" dir="ltr">01032273452</a></p></div>
+</footer>
+<script src="media.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="asr.js?v=14"></script>
+</body></html>
